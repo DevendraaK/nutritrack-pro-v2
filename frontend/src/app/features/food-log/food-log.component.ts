@@ -1,0 +1,1 @@
+export { FoodLogComponent } from '../all-features';

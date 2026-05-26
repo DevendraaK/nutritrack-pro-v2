@@ -1,0 +1,1 @@
+export { MlInsightsComponent } from '../all-features';

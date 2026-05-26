@@ -1,0 +1,57 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&family=DM+Sans:wght@400;500;600&display=swap');
+
+:root {
+  --navy: #0d1b2a; --navy2: #1e3a54;
+  --accent: #00b894; --accent2: #0090d4;
+  --warn: #fdcb6e; --danger: #d63031;
+  --bg: #f0f4f8; --surface: #fff;
+  --border: #e2e8f0; --muted: #8fa3b8; --text: #0d1b2a; --text2: #4a6080;
+  --shadow: 0 4px 16px rgba(13,27,42,.10); --shadow-h: 0 8px 24px rgba(13,27,42,.16);
+  --r: 12px; --r-sm: 8px;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'DM Sans',system-ui,sans-serif;background:var(--bg);color:var(--text);-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4{font-family:'Plus Jakarta Sans',system-ui,sans-serif;font-weight:700}
+.card{background:var(--surface);border-radius:var(--r);box-shadow:var(--shadow);padding:20px;transition:box-shadow .2s;&:hover{box-shadow:var(--shadow-h)}}
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+@media(max-width:900px){.grid-4,.grid-3{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.grid-4,.grid-3,.grid-2{grid-template-columns:1fr}}
+.btn{display:inline-flex;align-items:center;gap:6px;padding:9px 18px;border-radius:var(--r-sm);border:none;cursor:pointer;font-family:'DM Sans',sans-serif;font-size:.9rem;font-weight:600;transition:all .2s;text-decoration:none;
+  &:disabled{opacity:.5;cursor:not-allowed}
+  &-primary{background:var(--accent);color:#fff;&:hover:not(:disabled){background:#00d4a8;transform:translateY(-1px)}}
+  &-outline{background:transparent;color:var(--accent);border:1.5px solid var(--accent);&:hover:not(:disabled){background:rgba(0,184,148,.06)}}
+  &-ghost{background:transparent;color:var(--text2);&:hover:not(:disabled){background:var(--bg)}}
+  &-danger{background:var(--danger);color:#fff}
+  &-sm{padding:6px 12px;font-size:.82rem}
+  &-full{width:100%;justify-content:center}
+}
+.form-control{display:block;width:100%;padding:10px 14px;border:1.5px solid var(--border);border-radius:var(--r-sm);font-family:'DM Sans',sans-serif;font-size:.92rem;color:var(--text);background:var(--surface);outline:none;transition:border-color .2s,box-shadow .2s;
+  &::placeholder{color:var(--muted)}
+  &:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(0,184,148,.12)}
+}
+.form-label{display:block;font-weight:600;font-size:.82rem;color:var(--text2);margin-bottom:5px;text-transform:uppercase;letter-spacing:.04em}
+.form-group{margin-bottom:16px}
+.page-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:24px;h1{font-size:1.5rem}p{color:var(--text2);font-size:.9rem;margin-top:2px}}
+.badge{display:inline-flex;align-items:center;padding:3px 10px;border-radius:100px;font-size:.75rem;font-weight:700;
+  &-success{background:rgba(0,184,148,.12);color:var(--accent)}
+  &-danger{background:rgba(214,48,49,.10);color:var(--danger)}
+  &-warning{background:rgba(253,203,110,.18);color:#e09f00}
+  &-muted{background:var(--bg);color:var(--muted)}
+}
+.stat-card{display:flex;align-items:center;gap:14px;
+  .si{width:46px;height:46px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.2rem;flex-shrink:0}
+  .sv{font-family:'Plus Jakarta Sans',sans-serif;font-size:1.45rem;font-weight:800;line-height:1}
+  .sl{font-size:.78rem;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;margin-top:3px}
+}
+.chip{display:inline-flex;align-items:center;gap:5px;padding:5px 12px;background:var(--bg);border:1.5px solid var(--border);border-radius:100px;font-size:.82rem;font-weight:600;cursor:pointer;transition:all .2s;
+  &:hover,&.active{border-color:var(--accent);color:var(--accent);background:rgba(0,184,148,.06)}
+}
+.empty-state{text-align:center;padding:32px;color:var(--muted);.ei{font-size:2rem;display:block;margin-bottom:8px}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+.fade-up{animation:fadeUp 350ms ease-out both}
+.fade-up-1{animation:fadeUp 350ms ease-out 80ms both}
+.fade-up-2{animation:fadeUp 350ms ease-out 160ms both}
+.fade-up-3{animation:fadeUp 350ms ease-out 240ms both}
+::-webkit-scrollbar{width:5px}::-webkit-scrollbar-thumb{background:var(--border);border-radius:3px}

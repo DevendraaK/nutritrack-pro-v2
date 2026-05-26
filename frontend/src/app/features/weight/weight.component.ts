@@ -1,0 +1,1 @@
+export { WeightComponent } from '../all-features';

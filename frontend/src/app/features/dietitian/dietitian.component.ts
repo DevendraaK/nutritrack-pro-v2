@@ -1,0 +1,1 @@
+export { DietitianComponent } from '../all-features';
